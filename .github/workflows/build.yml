@@ -28,11 +28,8 @@ jobs:
         with:
           gradle-version: '8.5'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --refresh-dependencies --info
+        run: gradle assembleDebug --refresh-dependencies --info
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
